@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#fefce8"/>
+  <path d="M250 300l70-135 70 135z" fill="#2f6df6"/>
+  <rect x="306" y="292" width="28" height="70" rx="14" fill="#172033"/>
+  <rect x="230" y="360" width="180" height="28" rx="14" fill="#17a673"/>
+  <circle cx="320" cy="155" r="44" fill="#ffffff"/>
+  <text x="320" y="430" fill="#172033" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Desk Lamp</text>
+</svg>

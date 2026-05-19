@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<div class="row">
+    <div class="col-md-6 m-auto">
+        <div class="card card-body">
+            <h2 class="text-center mb-3">Add User</h2>
+            <form action="/users/add" method="POST">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" value="<%= locals.name || '' %>" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="<%= locals.email || '' %>" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" minlength="6" required>
+                </div>
+                <div class="mb-3">
+                    <label for="role" class="form-label">Role</label>
+                    <select name="role" class="form-control">
+                        <option value="user" <%= locals.role === 'user' ? 'selected' : '' %>>User</option>
+                        <option value="admin" <%= locals.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Add User</button>
+                <a href="/users" class="btn btn-secondary w-100 mt-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

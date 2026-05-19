@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">User Management</h1>
+    <a href="/users/add" class="btn btn-sm btn-primary"><i class="fas fa-plus"></i> Add User</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (users.length === 0) { %>
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">No users found.</td>
+                </tr>
+            <% } %>
+            <% users.forEach(userItem => { %>
+                <tr>
+                    <td>
+                        <%= userItem.name %>
+                        <% if (locals.user && userItem._id.toString() === locals.user.id) { %>
+                            <span class="badge bg-secondary ms-1">You</span>
+                        <% } %>
+                    </td>
+                    <td><%= userItem.email %></td>
+                    <td><span class="badge <%= userItem.role === 'admin' ? 'bg-danger' : 'bg-info' %>"><%= userItem.role %></span></td>
+                    <td><%= userItem.createdAt.toDateString() %></td>
+                    <td>
+                        <a href="/users/edit/<%= userItem._id %>" class="btn btn-sm btn-dark">Edit</a>
+                        <% if (!locals.user || userItem._id.toString() !== locals.user.id) { %>
+                            <form action="/users/<%= userItem._id %>?_method=DELETE" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this user?')">Delete</button>
+                            </form>
+                        <% } %>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+<%- include('../partials/footer') %>

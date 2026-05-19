@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#ecfdf5"/>
+  <rect x="100" y="155" width="440" height="170" rx="24" fill="#172033"/>
+  <g fill="#ffffff">
+    <rect x="135" y="190" width="42" height="34" rx="6"/><rect x="190" y="190" width="42" height="34" rx="6"/><rect x="245" y="190" width="42" height="34" rx="6"/><rect x="300" y="190" width="42" height="34" rx="6"/><rect x="355" y="190" width="42" height="34" rx="6"/><rect x="410" y="190" width="42" height="34" rx="6"/><rect x="465" y="190" width="42" height="34" rx="6"/>
+    <rect x="135" y="242" width="42" height="34" rx="6"/><rect x="190" y="242" width="42" height="34" rx="6"/><rect x="245" y="242" width="180" height="34" rx="6"/><rect x="438" y="242" width="69" height="34" rx="6"/>
+  </g>
+  <text x="320" y="430" fill="#172033" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Mechanical Keyboard</text>
+</svg>

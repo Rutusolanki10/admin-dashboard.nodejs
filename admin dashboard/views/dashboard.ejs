@@ -1,0 +1,103 @@
+<%- include('partials/header') %>
+<% const fallbackImage = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'; %>
+<div class="dashboard-hero">
+    <div>
+        <p class="eyebrow">Live store overview</p>
+        <h1>Dashboard</h1>
+        <p class="hero-copy">Track product catalog health, stock movement, and user access from one place.</p>
+    </div>
+    <a href="/products/add" class="btn btn-light hero-action"><i class="fas fa-plus me-2"></i>Add Product</a>
+</div>
+
+<div class="row g-4 metric-row">
+    <div class="col-md-4">
+        <div class="metric-card metric-blue">
+            <div>
+                <span class="metric-label">Total Users</span>
+                <strong><%= totalUsers %></strong>
+            </div>
+            <span class="metric-icon"><i class="fas fa-users"></i></span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card metric-green">
+            <div>
+                <span class="metric-label">Total Products</span>
+                <strong><%= totalProducts %></strong>
+            </div>
+            <span class="metric-icon"><i class="fas fa-box"></i></span>
+        </div>
+    </div>
+    <% if (user && user.role === 'admin') { %>
+    <div class="col-md-4">
+        <a href="/users" class="metric-link">
+            <div class="metric-card metric-dark">
+                <div>
+                    <span class="metric-label">User Management</span>
+                    <strong>Manage</strong>
+                </div>
+                <span class="metric-icon"><i class="fas fa-user-cog"></i></span>
+            </div>
+        </a>
+    </div>
+    <% } %>
+</div>
+
+<div class="section-heading">
+    <div>
+        <p class="eyebrow">Catalog preview</p>
+        <h2>Recent Products</h2>
+    </div>
+    <a href="/products" class="btn btn-outline-primary btn-sm">View all</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <% if (recentProducts && recentProducts.length) { %>
+        <% recentProducts.forEach(product => { %>
+            <div class="col-sm-6 col-xl-3">
+                <div class="product-card">
+                    <img src="<%= product.imageUrl || fallbackImage %>" alt="<%= product.name %>" loading="lazy" data-fallback-src="<%= fallbackImage %>">
+                    <div class="product-card-body">
+                        <span class="product-category"><%= product.category || 'General' %></span>
+                        <h3><%= product.name %></h3>
+                        <div class="product-meta">
+                            <strong>$<%= Number(product.price).toFixed(2) %></strong>
+                            <span><%= product.stock %> in stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="fas fa-box-open"></i>
+                <p>No products yet. Add products to see them here.</p>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="panel-card">
+            <div class="panel-header">
+                <i class="fas fa-chart-pie me-1"></i>
+                User Role Report
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Admins
+                        <span class="badge bg-primary rounded-pill"><%= report.adminCount %></span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Regular Users
+                        <span class="badge bg-secondary rounded-pill"><%= report.userCount %></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>

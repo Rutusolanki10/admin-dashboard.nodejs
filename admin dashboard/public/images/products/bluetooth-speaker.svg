@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#fff7ed"/>
+  <rect x="160" y="150" width="320" height="190" rx="40" fill="#172033"/>
+  <circle cx="265" cy="245" r="58" fill="#2f6df6"/>
+  <circle cx="265" cy="245" r="25" fill="#ffffff"/>
+  <circle cx="385" cy="245" r="58" fill="#17a673"/>
+  <circle cx="385" cy="245" r="25" fill="#ffffff"/>
+  <text x="320" y="430" fill="#172033" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Bluetooth Speaker</text>
+</svg>

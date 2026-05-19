@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#f8fafc"/>
+  <rect x="220" y="105" width="200" height="270" rx="34" fill="#172033"/>
+  <rect x="255" y="145" width="130" height="145" rx="18" fill="#ffffff"/>
+  <rect x="285" y="315" width="70" height="14" rx="7" fill="#17a673"/>
+  <text x="320" y="225" fill="#2f6df6" font-family="Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">1TB</text>
+  <text x="320" y="430" fill="#172033" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle">External SSD</text>
+</svg>

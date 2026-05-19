@@ -1,0 +1,71 @@
+<%- include('../partials/header') %>
+<% const fallbackImage = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'; %>
+<div class="form-shell">
+    <div class="form-panel">
+        <div class="form-heading">
+            <p class="eyebrow">Catalog setup</p>
+            <h1>Add Product</h1>
+            <p>Create a product with a storefront-ready image, price, and inventory count.</p>
+        </div>
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+            <form action="/products/add" method="POST">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Product Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" name="description" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="imageUrl" class="form-label">Image URL</label>
+                    <input type="text" id="imageUrl" name="imageUrl" class="form-control js-image-input" list="productImageOptions" value="<%= fallbackImage %>" placeholder="https://images.unsplash.com/..." data-preview-target="product-preview">
+                    <div class="form-text">Choose a photographic product image or paste a full image URL.</div>
+                </div>
+                <datalist id="productImageOptions">
+                    <option value="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=900&q=80" label="Wireless mouse"></option>
+                    <option value="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80" label="Mechanical keyboard"></option>
+                    <option value="https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=900&q=80" label="USB-C hub"></option>
+                    <option value="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=900&q=80" label="Laptop stand"></option>
+                    <option value="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80" label="Bluetooth speaker"></option>
+                    <option value="https://images.unsplash.com/photo-1616587894289-86480e533129?auto=format&fit=crop&w=900&q=80" label="Webcam"></option>
+                    <option value="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80" label="Desk lamp"></option>
+                    <option value="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=80" label="External SSD"></option>
+                    <option value="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" label="Headphones"></option>
+                    <option value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" label="Smart watch"></option>
+                </datalist>
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" id="price" name="price" step="0.01" min="0" class="form-control" required>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="category" class="form-label">Category</label>
+                        <input type="text" id="category" name="category" class="form-control" placeholder="Accessories">
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="stock" class="form-label">Stock</label>
+                        <input type="number" id="stock" name="stock" min="0" class="form-control" value="0">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check me-2"></i>Add Product</button>
+                    <a href="/products" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+            </div>
+            <div class="col-lg-5">
+                <aside class="preview-card">
+                    <span class="preview-label">Image preview</span>
+                    <img id="product-preview" src="<%= fallbackImage %>" alt="Product image preview" data-fallback-src="<%= fallbackImage %>">
+                    <div class="preview-copy">
+                        <strong>Storefront image</strong>
+                        <span>Images keep a fixed 4:3 crop so cards and tables stay aligned.</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

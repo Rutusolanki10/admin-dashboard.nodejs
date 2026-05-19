@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+<% const fallbackImage = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'; %>
+<div class="page-title-row">
+    <div>
+        <p class="eyebrow">Inventory</p>
+        <h1>Product Management</h1>
+        <p class="page-subtitle">Keep pricing, stock, and catalog imagery ready for the storefront.</p>
+    </div>
+    <a href="/products/add" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Add Product</a>
+</div>
+
+<div class="catalog-toolbar">
+    <div>
+        <strong><%= products.length %></strong>
+        <span>products in catalog</span>
+    </div>
+    <div class="catalog-tools">
+        <span class="status-dot"></span>
+        <span>Live inventory</span>
+    </div>
+</div>
+
+<div class="product-grid mb-4">
+    <% products.forEach(product => { %>
+        <article class="product-card product-card-manage">
+            <div class="product-image-wrap">
+                <img src="<%= product.imageUrl || fallbackImage %>" alt="<%= product.name %>" loading="lazy" data-fallback-src="<%= fallbackImage %>">
+                <span class="stock-badge <%= product.stock > 20 ? 'stock-good' : 'stock-low' %>"><%= product.stock > 20 ? 'In stock' : 'Low stock' %></span>
+            </div>
+            <div class="product-card-body">
+                <span class="product-category"><%= product.category || 'General' %></span>
+                <h3><%= product.name %></h3>
+                <p><%= product.description || 'No description added.' %></p>
+                <div class="product-meta">
+                    <strong>$<%= Number(product.price).toFixed(2) %></strong>
+                    <span><%= product.stock %> in stock</span>
+                </div>
+                <div class="product-actions">
+                    <a href="/products/edit/<%= product._id %>" class="btn btn-sm btn-dark"><i class="fas fa-pen me-1"></i>Edit</a>
+                    <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')"><i class="fas fa-trash me-1"></i>Delete</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    <% }) %>
+</div>
+
+<div class="table-responsive panel-card">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% products.forEach(product => { %>
+                <tr>
+                    <td><img class="table-product-img" src="<%= product.imageUrl || fallbackImage %>" alt="<%= product.name %>" loading="lazy" data-fallback-src="<%= fallbackImage %>"></td>
+                    <td><%= product.name %></td>
+                    <td><%= product.category %></td>
+                    <td>$<%= Number(product.price).toFixed(2) %></td>
+                    <td><%= product.stock %></td>
+                    <td>
+                        <a href="/products/edit/<%= product._id %>" class="btn btn-sm btn-dark">Edit</a>
+                        <form action="/products/<%= product._id %>?_method=DELETE" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+<%- include('../partials/footer') %>
